@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1150</width><height>780</height></rect>
+  </property>
+  <property name="windowTitle"><string>Чудо Обувь</string></property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget#centralwidget, QStackedWidget { background-color: #FFFFFF; }
+QWidget#page_auth, QWidget#page_catalog, QWidget#page_tovar, QWidget#page_orders, QWidget#page_zakaz, QWidget#catalog_scroll_contents, QWidget#orders_scroll_contents { background-color: #FFFFFF; }
+QFrame#header_frame, QFrame#catalog_filter_frame, QFrame#zakaz_frame, QFrame#order_item_add_frame { background-color: #D2F6E7; }
+QPushButton { background-color: #D2F6E7; border: 1px solid #70B2AF; border-radius: 8px; padding: 6px 12px; color: #000000; font-family: "Calibri"; }
+QPushButton:hover { background-color: #70B2AF; color: #000000; }
+QPushButton#try_to_auth_btn, QPushButton#add_tovar_btn, QPushButton#save_tovar_btn, QPushButton#add_order_btn, QPushButton#save_zakaz_btn, QPushButton#add_item_btn { background-color: #70B2AF; border: none; color: #000000; font-weight: bold; }
+QPushButton#try_to_auth_btn:hover, QPushButton#add_tovar_btn:hover, QPushButton#save_tovar_btn:hover, QPushButton#add_order_btn:hover, QPushButton#save_zakaz_btn:hover, QPushButton#add_item_btn:hover { background-color: #5a9c99; }
+QLineEdit, QComboBox, QListWidget { background-color: #FFFFFF; border: 1px solid #70B2AF; border-radius: 4px; padding: 4px; font-family: "Calibri"; }
+QLabel { background-color: transparent; font-family: "Calibri"; }
+QScrollArea { background-color: #FFFFFF; border: 1px solid #70B2AF; }</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="root_layout">
+    <item>
+     <widget class="QFrame" name="header_frame">
+      <property name="minimumSize"><size><width>0</width><height>110</height></size></property>
+      <layout class="QHBoxLayout" name="header_layout">
+       <item>
+        <widget class="QLabel" name="logo_lbl">
+         <property name="minimumSize"><size><width>90</width><height>90</height></size></property>
+         <property name="maximumSize"><size><width>90</width><height>90</height></size></property>
+         <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="title_lbl">
+         <property name="font"><font><pointsize>28</pointsize><family>Calibri</family></font></property>
+         <property name="text"><string>Чудо Обувь</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="fio_lbl">
+         <property name="minimumSize"><size><width>220</width><height>0</height></size></property>
+         <property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property>
+        </widget>
+       </item>
+       <item><widget class="QPushButton" name="logout_btn"><property name="text"><string>Выйти</string></property></widget></item>
+       <item><widget class="QPushButton" name="orders_btn"><property name="text"><string>Заказы</string></property></widget></item>
+       <item><widget class="QPushButton" name="catalog_btn"><property name="text"><string>Каталог</string></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <widget class="QWidget" name="page_auth">
+       <layout class="QVBoxLayout" name="auth_main_layout">
+        <item alignment="Qt::AlignmentFlag::AlignCenter">
+         <widget class="QWidget" name="auth_center" native="true">
+          <property name="maximumSize"><size><width>320</width><height>16777215</height></size></property>
+          <layout class="QVBoxLayout" name="auth_layout">
+           <item>
+            <widget class="QLabel" name="auth_title_lbl">
+             <property name="font"><font><pointsize>24</pointsize><family>Calibri</family></font></property>
+             <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+             <property name="text"><string>Авторизация</string></property>
+            </widget>
+           </item>
+           <item><widget class="QLineEdit" name="login_le"><property name="placeholderText"><string>Логин</string></property></widget></item>
+           <item><widget class="QLabel" name="auth_error_lbl"><property name="text"><string/></property></widget></item>
+           <item><widget class="QPushButton" name="try_to_auth_btn"><property name="text"><string>Войти</string></property></widget></item>
+           <item><widget class="QPushButton" name="guest_btn"><property name="text"><string>Продолжить как гость</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="page_catalog">
+       <layout class="QVBoxLayout" name="catalog_main_layout">
+        <item alignment="Qt::AlignmentFlag::AlignCenter">
+         <widget class="QLabel" name="catalog_title_lbl">
+          <property name="font"><font><pointsize>24</pointsize><family>Calibri</family></font></property>
+          <property name="text"><string>Каталог товаров</string></property>
+         </widget>
+        </item>
+        <item><widget class="QPushButton" name="catalog_back_btn"><property name="text"><string>Назад</string></property></widget></item>
+        <item>
+         <widget class="QFrame" name="catalog_filter_frame">
+          <layout class="QHBoxLayout" name="catalog_filter_layout">
+           <item><widget class="QComboBox" name="category_filter_cb"/></item>
+           <item><widget class="QComboBox" name="manufacturer_filter_cb"/></item>
+           <item><widget class="QComboBox" name="sort_in_stock_cb"/></item>
+           <item><widget class="QLineEdit" name="search_le"><property name="placeholderText"><string>Поиск</string></property></widget></item>
+           <item><widget class="QPushButton" name="add_tovar_btn"><property name="text"><string>Добавить товар</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QScrollArea" name="catalog_scroll">
+          <property name="widgetResizable"><bool>true</bool></property>
+          <widget class="QWidget" name="catalog_scroll_contents">
+           <layout class="QVBoxLayout" name="catalog_scroll_layout"/>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="page_tovar">
+       <layout class="QHBoxLayout" name="tovar_main_layout">
+        <item alignment="Qt::AlignmentFlag::AlignCenter">
+         <widget class="QWidget" name="tovar_center" native="true">
+          <layout class="QVBoxLayout" name="tovar_layout">
+           <item>
+            <widget class="QLabel" name="tovar_title_lbl">
+             <property name="font"><font><pointsize>22</pointsize><family>Calibri</family></font></property>
+             <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+             <property name="text"><string>Редактор товаров</string></property>
+            </widget>
+           </item>
+           <item><widget class="QLineEdit" name="tovar_name_le"><property name="placeholderText"><string>Наименование товара</string></property></widget></item>
+           <item><widget class="QLineEdit" name="tovar_description_le"><property name="placeholderText"><string>Описание товара</string></property></widget></item>
+           <item><widget class="QLineEdit" name="composition_le"><property name="placeholderText"><string>Состав</string></property></widget></item>
+           <item><widget class="QComboBox" name="category_cb"/></item>
+           <item><widget class="QComboBox" name="subcategory_cb"/></item>
+           <item><widget class="QComboBox" name="proizv_cb"/></item>
+           <item><widget class="QLineEdit" name="tovar_price_le"><property name="placeholderText"><string>Цена</string></property></widget></item>
+           <item><widget class="QLineEdit" name="tovar_in_stock_le"><property name="placeholderText"><string>Общий остаток (для размера 37)</string></property></widget></item>
+           <item><widget class="QLineEdit" name="current_discount_le"><property name="placeholderText"><string>Скидка, %</string></property></widget></item>
+           <item><widget class="QLineEdit" name="id_tovar_le"><property name="placeholderText"><string>ID Товара</string></property></widget></item>
+           <item alignment="Qt::AlignmentFlag::AlignCenter">
+            <widget class="QLabel" name="photo_lbl">
+             <property name="minimumSize"><size><width>180</width><height>120</height></size></property>
+             <property name="maximumSize"><size><width>180</width><height>150</height></size></property>
+             <property name="frameShape"><enum>QFrame::Shape::Box</enum></property>
+             <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+             <property name="text"><string>Место для фото</string></property>
+            </widget>
+           </item>
+           <item><widget class="QPushButton" name="load_photo_btn"><property name="text"><string>Загрузить фото</string></property></widget></item>
+           <item><widget class="QPushButton" name="save_tovar_btn"><property name="text"><string>Сохранить</string></property></widget></item>
+           <item><widget class="QPushButton" name="remove_tovar_btn"><property name="text"><string>Удалить</string></property></widget></item>
+           <item><widget class="QPushButton" name="tovar_back_btn"><property name="text"><string>Назад</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="page_orders">
+       <layout class="QVBoxLayout" name="orders_main_layout">
+        <item alignment="Qt::AlignmentFlag::AlignCenter">
+         <widget class="QLabel" name="orders_title_lbl">
+          <property name="font"><font><pointsize>24</pointsize><family>Calibri</family></font></property>
+          <property name="text"><string>Заказы</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QScrollArea" name="orders_scroll">
+          <property name="widgetResizable"><bool>true</bool></property>
+          <widget class="QWidget" name="orders_scroll_contents">
+           <layout class="QVBoxLayout" name="orders_scroll_layout"/>
+          </widget>
+         </widget>
+        </item>
+        <item><widget class="QPushButton" name="add_order_btn"><property name="text"><string>Добавить заказ</string></property></widget></item>
+        <item><widget class="QPushButton" name="orders_back_btn"><property name="text"><string>Назад</string></property></widget></item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="page_zakaz">
+       <layout class="QVBoxLayout" name="zakaz_main_layout">
+        <item alignment="Qt::AlignmentFlag::AlignCenter">
+         <widget class="QFrame" name="zakaz_frame">
+          <layout class="QVBoxLayout" name="zakaz_layout">
+           <item>
+            <widget class="QLabel" name="zakaz_title_lbl">
+             <property name="font"><font><pointsize>24</pointsize><family>Calibri</family></font></property>
+             <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+             <property name="text"><string>Редактор заказов</string></property>
+            </widget>
+           </item>
+           <item><widget class="QLineEdit" name="order_number_le"><property name="placeholderText"><string>Номер заказа</string></property></widget></item>
+           <item><widget class="QLineEdit" name="date_order_le"><property name="placeholderText"><string>Дата заказа (ДД.ММ.ГГГГ)</string></property></widget></item>
+           <item><widget class="QComboBox" name="FIO_user_cb"/></item>
+           <item>
+            <widget class="QLabel" name="items_title_lbl">
+             <property name="text"><string>Товарные позиции заказа:</string></property>
+            </widget>
+           </item>
+           <item><widget class="QListWidget" name="order_items_list"/></item>
+           <item>
+            <widget class="QFrame" name="order_item_add_frame">
+             <layout class="QHBoxLayout" name="order_item_add_layout">
+              <item><widget class="QComboBox" name="product_cb"/></item>
+              <item><widget class="QComboBox" name="size_cb"/></item>
+              <item><widget class="QLineEdit" name="qty_le"><property name="placeholderText"><string>Кол-во</string></property></widget></item>
+              <item><widget class="QLineEdit" name="price_le"><property name="placeholderText"><string>Цена</string></property></widget></item>
+              <item><widget class="QPushButton" name="add_item_btn"><property name="text"><string>Добавить позицию</string></property></widget></item>
+              <item><widget class="QPushButton" name="remove_item_btn"><property name="text"><string>Удалить позицию</string></property></widget></item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="order_total_lbl">
+             <property name="text"><string>Итого: 0.00 руб.</string></property>
+             <property name="alignment"><set>Qt::AlignmentFlag::AlignRight</set></property>
+            </widget>
+           </item>
+           <item><widget class="QPushButton" name="save_zakaz_btn"><property name="text"><string>Сохранить заказ</string></property></widget></item>
+           <item><widget class="QPushButton" name="delete_zakaz_btn"><property name="text"><string>Удалить заказ</string></property></widget></item>
+           <item><widget class="QPushButton" name="zakaz_back_btn"><property name="text"><string>Назад</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

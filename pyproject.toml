@@ -1,0 +1,11 @@
+[project]
+name = "demoapp"
+version = "0.1.0"
+description = "ООО «Обувь» — приложение для учёта товаров и заказов"
+requires-python = ">=3.12"
+dependencies = [
+    "pyqt6>=6.12.1",
+]
+
+[tool.uv]
+package = false
